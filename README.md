@@ -14,7 +14,16 @@ curl -fsSL https://raw.githubusercontent.com/hectormadrigal-whitebox/specboot-ha
 
 Pregunta el nombre del proyecto, copia el contenido de `harness/` y sustituye los `{{PROJECT_NAME}}`.
 No sobrescribe archivos que ya existan (te los lista). Después, rellena el bloque `context:` de
-`openspec/config.yaml` y revisa `CLAUDE.md`.
+`openspec/config.yaml` y adapta `CLAUDE.md` a tu proyecto.
+
+### Adaptar tu `CLAUDE.md`
+
+El instalador solo sustituye el nombre del proyecto. El resto es genérico y hay que ajustarlo:
+
+- Añade el stack, los comandos para arrancar la app y para lanzar los tests, y las convenciones propias.
+- Pon tu comando de tests en `SPECBOOT_TEST_CMD` (`.claude/settings.json`); el hook `verify-tests.sh` lo usa
+  para impedir cerrar una tarea con los tests en rojo.
+- Revisa los estándares de `ai-specs/docs/` y quita lo que no encaje con tu stack.
 
 ## Estructura
 
