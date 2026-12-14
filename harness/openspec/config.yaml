@@ -1,0 +1,60 @@
+schema: spec-driven
+
+context: |
+  Project: {{PROJECT_NAME}} — <one-paragraph description of what this system does,
+  who uses it, and what is explicitly OUT of scope (owned by other teams/systems)>.
+
+  Backend: <language, framework, ORM, DB, migrations, package manager, auth, realtime,
+  integration patterns, id strategy>.
+
+  Frontend: <framework, build tool, language, styling, routing, data fetching, realtime,
+  UI principles>.
+
+  Conventions: conventional commits; ALL code, comments, docs, OpenSpec artifacts and
+  commit messages in English. <List any exempted directories here.>
+
+  Single source of truth — read and apply these when creating or implementing artifacts:
+  - ai-specs/docs/base-standards.md — core principles, TDD, language, links to the rest
+  - ai-specs/docs/backend-standards.md — backend architecture, testing, security
+  - ai-specs/docs/frontend-standards.md — frontend architecture and UI rules
+  - ai-specs/docs/ux-ui-standards.md — design system: principles, tokens, states, a11y
+  - ai-specs/docs/testing-standards.md — test pyramid, ownership, completion gate
+  - ai-specs/docs/documentation-standards.md — docs structure and maintenance
+  For implementation, adopt the relevant agent from ai-specs/agents/. Use ai-specs/skills/
+  for workflow guidance.
+
+  Rules of engagement (apply to every artifact):
+  - Before creating any artifact, read and apply ai-specs/docs/base-standards.md
+  - For backend artifacts, read ai-specs/docs/backend-standards.md and adopt ai-specs/agents/backend-developer.md
+  - For frontend artifacts, read ai-specs/docs/frontend-standards.md and adopt ai-specs/agents/frontend-developer.md
+
+rules:
+
+  proposal:
+    - 'State the business why, what is in scope and what is explicitly out of scope.'
+    - 'Include a Goal block - Outcome, Success signal, "Done when" (checkable by someone other than the author) and Out of scope. Every capability must serve the Outcome.'
+    - 'Do not invent stack facts; read ai-specs/docs/ and the real code instead.'
+  specs:
+    - 'Use RFC-2119 language (MUST / SHOULD / MAY) for requirements.'
+    - 'Every requirement has at least one Given/When/Then scenario, and each scenario maps to exactly one test later.'
+    - 'Fix every format, limit, error case, empty input and ordering in the spec; leave nothing for the implementer to decide.'
+    - 'Prefer deltas against openspec/specs/; do not duplicate unchanged behaviour.'
+  design:
+    - 'Record the decisions that would otherwise be improvised mid-implementation.'
+    - 'Respect the layer order and dependency direction of ai-specs/docs/backend-standards.md.'
+  tasks:
+    - 'One task is one agent turn; split epics.'
+    - 'Include a TDD red-green-refactor step wherever behaviour changes, and an E2E step (e2e-tester) wherever a user journey changes.'
+    - 'Once tasks.md is written, run the spec-auditor agent over the whole change and save its full report as reports/<YYYY-MM-DD>-<n>-spec-audit.md, first line "Verdict: APPROVED" or "Verdict: CHANGES REQUIRED". On CHANGES REQUIRED apply the corrections to the artifacts (product or scope decisions go to the author) and re-run the auditor. Only present the change as ready on APPROVED - the spec-gate hook blocks any code or test edit until then.'
+
+operations:
+  apply:
+    guidance:
+      - 'Before any code or test, check that the change has a spec-audit report whose first line is "Verdict: APPROVED"; if not, run the spec-auditor first.'
+      - 'Work in an isolated git worktree (using-git-worktrees skill).'
+      - 'Plan with the specialised agents (backend-developer, frontend-developer, ux-ui-designer) and implement following their plans; stop and ask if a task is ambiguous.'
+      - 'After implementing, run test-engineer (unit/component) and e2e-tester (real browser) before /adversarial-review.'
+      - 'Do not edit openspec/specs/ during apply unless syncing deliberately.'
+  archive:
+    guidance:
+      - 'Archive only after test-engineer, e2e-tester and /adversarial-review passed and their fixes are committed.'
