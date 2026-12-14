@@ -4,6 +4,18 @@ Harness de desarrollo **spec-driven** para Claude Code, montado sobre
 [OpenSpec](https://github.com/Fission-AI/OpenSpec) e inspirado en
 [LIDR specboot](https://github.com/LIDR-academy/lidr-specboot).
 
+## Cómo empezar
+
+Desde la raíz de tu proyecto:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hectormadrigal-whitebox/specboot-harness/main/install.sh | bash
+```
+
+Pregunta el nombre del proyecto, copia el contenido de `harness/` y sustituye los `{{PROJECT_NAME}}`.
+No sobrescribe archivos que ya existan (te los lista). Después, rellena el bloque `context:` de
+`openspec/config.yaml` y revisa `CLAUDE.md`.
+
 ## Estructura
 
 ```
