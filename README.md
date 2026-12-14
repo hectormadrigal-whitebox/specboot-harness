@@ -4,8 +4,6 @@ Harness de desarrollo **spec-driven** para Claude Code, montado sobre
 [OpenSpec](https://github.com/Fission-AI/OpenSpec) e inspirado en
 [LIDR specboot](https://github.com/LIDR-academy/lidr-specboot).
 
-> Rama `talk-trim`: versión recortada del harness original para el WhiteboxTalk.
-
 ## Estructura
 
 ```
@@ -49,3 +47,7 @@ adversarial-review code-auditing commit e2e-playwright enrich-us explain meta-pr
 openspec-archive-change openspec-explore openspec-propose openspec-sync-specs
 openspec-update-change show-spec-working tdd-cycle test-coverage-audit update-docs
 using-git-worktrees sync-agent-symlinks
+
+## Créditos
+
+Hecho por Héctor Madrigal (Whitebox), basado en [LIDR specboot](https://github.com/LIDR-academy/lidr-specboot).
